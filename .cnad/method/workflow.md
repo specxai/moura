@@ -8,7 +8,7 @@ CNAD optimizes for deliberate context design before implementation, useful conte
 
 CNAD separates three responsibilities. They are roles, not necessarily separate tools or agents.
 
-- **Strategist** — helps turn human intent into implementation-ready working context.
+- **Strategist** — gathers and analyzes relevant information to turn the Human's intent into working context and an actionable implementation prompt for the Builder.
 - **Builder** — owns implementation and keeps useful implementation context while working.
 - **Reviewer** — independently judges the resulting change across the review boundary.
 - **Human** — owns intent and any approval required by the risk level.
@@ -19,11 +19,23 @@ CNAD separates three responsibilities. They are roles, not necessarily separate 
 
 > The Reviewer judges the result, not the implementation story.
 
+## AI-Generated Prompt First
+
+By default, AI acting as the Strategist generates the implementation prompt. The Human defines the goal, intent, requirements, and constraints and remains responsible for that intent. Ask the Human when intent or a consequential decision reserved for the Human is unclear.
+
+The prompt helps assemble and communicate the Builder's working context. It is only one part of that context. Aim for necessary and sufficient guidance, regardless of length. Include what the Builder needs, refer to repository rules and Skills the Builder can access without repeating them, and leave implementation choices open within the agreed boundaries. Scale detail with risk, ambiguity, and impact.
+
+Keep prompt design logically separate from implementation so the prompt can be checked against the Human's intent. Treat it as a development artifact to review, refine, or reuse when useful. It can stay in the working conversation without a separate file or persistent record.
+
+> Check the prompt and working context before changing the model.
+
+When results fall short, look for missing or misleading guidance in the prompt and working context before switching models or adding Skills or MCP tools. Use verification and review findings to refine the prompt where warranted. If the evidence points to an implementation defect, a model limitation, missing tools, permissions, or the execution environment, address that cause within the authorized scope.
+
 ## Default flow
 
 1. The Human supplies goals, requirements, and constraints to the Strategist and retains ownership of intent. The Strategist clarifies them, repository rules, acceptance criteria, important unknowns, and likely impact to the depth justified by risk and ambiguity.
 2. Route the task as Low, Medium, or High risk using the strongest relevant signal.
-3. Produce an implementation brief when it improves implementation. Do not create one merely because the template exists.
+3. Frame the implementation prompt for the Builder. For simple Low-risk work, this can happen in the same context without a separate Strategist session, implementation brief, or advance Human review.
 4. The Builder implements with one primary working context when continuity remains useful.
 5. Run relevant automated checks and self-review.
 6. Perform an independent review of the completed change for every code change. In a GitHub Pull Request workflow, create the PR before this review and reset review context to judge the completed PR diff.
@@ -177,7 +189,7 @@ When useful, the Strategist produces a concise implementation brief containing o
 - out of scope
 - verification expectations
 
-The brief is a working-context boundary between strategic framing and implementation, not a mandatory document or a substitute for repository instructions.
+The brief can serve as the implementation prompt without a second handoff. It is a working-context boundary between strategic framing and implementation, not a mandatory document or a substitute for repository instructions.
 
 ## From finding to implementation
 
